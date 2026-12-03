@@ -1,6 +1,6 @@
 # Requiem Tanatoestética
 
-Sitio web construido con Astro y publicado en [GitHub Pages](https://arisen-dev.github.io/jessi-web/).
+Sitio web construido con Astro y publicado en [GitHub Pages](https://www.requiemtanatoestetica.com.uy/).
 
 ## Desarrollo
 
@@ -20,4 +20,4 @@ npm run preview
 
 Cada cambio enviado a la rama `master` se compila y publica automáticamente mediante GitHub Actions. En la configuración del repositorio, **Settings → Pages → Build and deployment → Source** debe estar en **GitHub Actions**.
 
-El sitio usa `/jessi-web/` como ruta base. Si cambia el nombre del repositorio o se configura un dominio propio, hay que actualizar `site` y `base` en `astro.config.mjs`.
+El dominio personalizado se configura con un registro DNS `CNAME` para `www` que apunte a `arisen-dev.github.io`. GitHub Pages debe tener configurado el mismo dominio que figura en `public/CNAME` y `site` en `astro.config.mjs`.
