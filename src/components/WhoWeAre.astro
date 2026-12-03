@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import avatar from "../assets/fotosJessi/avatar.jpeg";
+---
+
+<section id="quienes-somos" aria-labelledby="who-we-are-title" class="scroll-mt-20 bg-black px-6 py-20 text-white md:px-8 md:py-28">
+    <div class="mx-auto max-w-6xl">
+        <div data-reveal>
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">Detrás de Requiem</p>
+            <h2 id="who-we-are-title" class="text-4xl font-bold md:text-5xl">Quiénes somos</h2>
+        </div>
+
+        <div data-reveal class="mt-12 flex flex-col items-center gap-10 md:flex-row md:gap-16">
+            <Image
+                src={avatar}
+                alt="Jessica Zebayo"
+                width={800}
+                loading="lazy"
+                class="aspect-square w-56 shrink-0 rounded-full border border-lime-900/60 object-cover md:w-72"
+            />
+            <div class="max-w-2xl text-center md:text-left">
+                <h3 class="text-3xl font-semibold">Jessica Zebayo</h3>
+                <p class="mt-5 text-lg leading-relaxed text-gray-300">
+                    Mi pasión nace del deseo de acompañar a las familias en momentos difíciles y de cuidar cada detalle con sensibilidad y respeto. Creo en la importancia de honrar la historia de cada persona y brindar una despedida digna, cercana y llena de humanidad.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

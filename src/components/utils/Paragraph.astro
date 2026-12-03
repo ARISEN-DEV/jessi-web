@@ -1,0 +1,12 @@
+---
+    export interface Props {
+        text: string;
+        class?: string;
+    }
+    
+    const { text, class: cls = "" } = Astro.props;
+---
+
+<p class={`${cls}`}>
+    {text}
+</p>

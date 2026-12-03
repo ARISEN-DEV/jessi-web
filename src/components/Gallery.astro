@@ -1,0 +1,187 @@
+---
+import { Image } from "astro:assets";
+import taller from "../assets/fotosJessi/taller1.jpeg";
+import taller2 from "../assets/fotosJessi/taller2.jpeg";
+import profes1 from "../assets/fotosJessi/profes1.jpeg";
+import profes2 from "../assets/fotosJessi/profes2.jpeg";
+import profes4 from "../assets/fotosJessi/profes4.jpeg";
+import profes5 from "../assets/fotosJessi/profes5.jpeg";
+import yo1 from "../assets/fotosJessi/yo1.jpeg";
+import yo2 from "../assets/fotosJessi/yo2.jpeg";
+import logo from "../assets/fotosJessi/logoDecoradoNF.png";
+---
+
+<section id="galeria" class="gallery scroll-mt-20" aria-labelledby="gallery-title">
+    <div class="gallery-inner">
+        <div data-reveal class="gallery-heading">
+            <p class="gallery-eyebrow">Detrás de Requiem</p>
+            <h2 id="gallery-title">Una mirada a nuestro camino</h2>
+            <p class="gallery-intro">
+                Formación académica y práctica en tanatoestética, con dedicación en cada paso.
+            </p>
+        </div>
+
+        <div class="gallery-grid" style={`--watermark: url("${logo.src}")`}>
+            <figure data-reveal class="gallery-item gallery-featured">
+                <Image src={taller2} alt="Grupo de participantes y docentes en una jornada de formación" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-wide">
+                <Image src={yo1} alt="Práctica de color junto a compañeras durante un taller" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-portrait">
+                <Image src={profes4} alt="Jessi junto a un profesor en una jornada de formación" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-portrait">
+                <Image src={yo2} alt="Jessi realizando una práctica con ropa de protección" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-wide">
+                <Image src={profes2} alt="Jessi y un grupo de profesionales durante una jornada de formación" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-featured">
+                <Image src={profes1} alt="Profesional y participantes durante una práctica de formación" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-portrait">
+                <Image src={taller} alt="Práctica de color junto a compañeras durante un taller" loading="lazy" />
+            </figure>
+            <figure data-reveal class="gallery-item gallery-portrait gallery-profes5">
+                <Image src={profes5} alt="Jessi con su certificado junto a un profesor de tanatoestética" loading="lazy" />
+            </figure>
+        </div>
+    </div>
+</section>
+
+<style>
+    .gallery {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #000;
+        color: #f5f5f0;
+        padding: 5rem 1.5rem;
+    }
+
+    .gallery::before,
+    .gallery::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: clamp(26rem, 70vw, 60rem);
+        aspect-ratio: 1;
+        background: radial-gradient(circle, var(--color-lime-950), transparent 70%);
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .gallery::before {
+        top: 0;
+        right: 0;
+    }
+
+    .gallery::after {
+        bottom: 0;
+        left: 0;
+    }
+
+    .gallery-inner {
+        max-width: 72rem;
+        margin: 0 auto;
+    }
+
+    .gallery-heading {
+        max-width: 40rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .gallery-eyebrow {
+        color: var(--color-lime-300);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+    }
+
+    .gallery-heading h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .gallery-intro {
+        color: #bdc5b9;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 12rem;
+        gap: 1rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.375rem;
+        background: #1a251a;
+        margin: 0;
+    }
+
+    .gallery-item::after {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        bottom: 0.75rem;
+        width: clamp(3rem, 8vw, 5rem);
+        aspect-ratio: 1;
+        background: var(--watermark) center / contain no-repeat;
+        opacity: 0.6;
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+        pointer-events: none;
+    }
+
+    .gallery-featured,
+    .gallery-wide {
+        grid-column: span 2;
+    }
+
+    .gallery-featured,
+    .gallery-portrait {
+        grid-row: span 2;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(80%) saturate(65%);
+    }
+
+    .gallery-profes5 img {
+        object-position: 75% center;
+    }
+
+    @media (min-width: 768px) {
+        .gallery {
+            padding: 7rem 2rem;
+        }
+
+        .gallery-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 14rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .gallery-grid {
+            width: 90%;
+            max-width: 64rem;
+            margin-inline: auto;
+            grid-auto-rows: 12.5rem;
+        }
+    }
+
+</style>

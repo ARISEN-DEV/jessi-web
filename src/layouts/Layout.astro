@@ -1,0 +1,63 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/fotosJessi/logoDecoradoNF.png';
+import '../styles/global.css'
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="Tanatoestética y asesoría funeraria en Maldonado, Uruguay. Acompañamos a familias y empresas fúnebres con cercanía, respeto y cuidado." />
+		<link rel="icon" type="image/png" href={logo.src} />
+		<meta name="generator" content={Astro.generator} />
+		<title>Requiem Tanatoestética en Maldonado, Uruguay</title>
+	</head>
+	<body>
+		<Header />
+		<slot />
+		<Footer />
+		<a
+			href="https://wa.me/59899319986"
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Contactar por WhatsApp (abre una nueva pestaña)"
+			class="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1da851] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+		>
+			<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" class="h-8 w-8">
+				<path d="M13.601 2.326A7.86 7.86 0 0 0 8.002 0C3.638 0 .088 3.55.086 7.914c0 1.395.364 2.756 1.056 3.956L.02 16l4.226-1.108a7.9 7.9 0 0 0 3.753.956h.003c4.364 0 7.914-3.55 7.916-7.914a7.86 7.86 0 0 0-2.317-5.608M8.002 14.51H8a6.57 6.57 0 0 1-3.35-.917l-.24-.142-2.507.657.669-2.444-.156-.251a6.57 6.57 0 0 1-1.005-3.5c.001-3.628 2.954-6.58 6.593-6.58a6.54 6.54 0 0 1 4.65 1.928 6.54 6.54 0 0 1 1.924 4.654c-.001 3.628-2.954 6.58-6.576 6.595m3.605-4.954c-.198-.099-1.17-.577-1.351-.643s-.314-.099-.446.1c-.132.197-.511.643-.627.775-.115.132-.23.148-.428.05-.198-.1-.836-.309-1.591-.983-.588-.524-.985-1.17-1.1-1.368-.116-.198-.012-.305.087-.403.09-.089.198-.231.297-.347.1-.115.132-.198.198-.33.066-.132.033-.248-.017-.347-.05-.099-.446-1.073-.611-1.469-.161-.386-.325-.334-.446-.34a8 8 0 0 0-.38-.007c-.132 0-.347.05-.528.248s-.693.677-.693 1.65 0 1.914.709 2.855 1.396 1.726 2.62 2.254c.291.126.518.201.695.257.292.093.558.08.768.048.234-.035.72-.294.822-.577s.099-.528.069-.577c-.033-.05-.132-.082-.33-.181" />
+			</svg>
+		</a>
+	</body>
+</html>
+
+<script>
+	if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) {
+					entry.target.classList.remove('reveal-pending');
+					observer.unobserve(entry.target);
+				}
+			}
+		}, { rootMargin: '0px 0px -5% 0px' });
+
+		document.querySelectorAll('[data-reveal]').forEach((element) => {
+			if (element.getBoundingClientRect().top >= window.innerHeight) {
+				element.classList.add('reveal-pending');
+				observer.observe(element);
+			}
+		});
+	}
+</script>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;;
+	}
+</style>

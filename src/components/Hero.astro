@@ -1,0 +1,35 @@
+---
+import Container from '../components/utils/Container.astro'
+import Button from '../components/utils/Button.astro'
+import Heading from './utils/Heading.astro'
+import { Image } from 'astro:assets'
+import logo from '../assets/fotosJessi/logoDecoradoNF.png'
+---
+
+<Container class="flex min-h-screen min-h-dvh items-center justify-center px-6 py-24">
+    <video
+        class="absolute top-0 left-0 w-full h-full object-cover brightness-50 z-0"
+        autoplay
+        loop
+        muted
+        playsinline
+        aria-hidden="true"
+    >
+        <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero-videoo.mp4`} type="video/mp4" />
+    </video>
+    
+
+    <div class="" aria-hidden="true"></div>
+
+    <article class="text-center text-white z-10 max-w-2xl">
+        <Image src={logo} alt="Logo de Requiem Tanatoestética" width={256} height={256} loading="eager" class="mx-auto my-4 h-auto w-44 md:w-56" />
+        <Heading class="text-5xl font-bold mb-4" >Requiem Tanatoestética</Heading>
+        <p>Honremos que una vida fue vivida</p>
+
+        <section class="mt-6 flex gap-4 justify-center">
+            <Button href="#saber-mas" class="hover:bg-gray-200/40">Saber más</Button>
+            <Button href="#contacto" class="hover:bg-gray-200/40">Contactar</Button>
+        </section>
+    </article>
+</Container>
+

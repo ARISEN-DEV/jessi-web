@@ -1,0 +1,48 @@
+---
+const questions = [
+    {
+        question: "¿Qué es la tanatoestética?",
+        answer:
+            "Es el cuidado y la preparación estética de quienes ya no están, realizado con respeto y delicadeza para acompañar a sus seres queridos en la despedida.",
+    },
+    {
+        question: "¿Por qué es importante la tanatoestética?",
+        answer:
+            "Porque ayuda a que la familia se despida en un ambiente de serenidad, recordando a su ser querido tal y como fue en vida.",
+    },
+    {
+        question: "¿Dónde nos encontramos?",
+        answer:
+            "Nos encontramos 24/7 en Maldonado, Uruguay. Estamos aquí para escucharte y acompañarte cuando lo necesites.",
+    },
+    {
+        question: "¿Para quiénes trabajamos?",
+        answer:
+            "Trabajamos tanto con las familias como con empresas fúnebres, brindando un servicio cercano y respetuoso en cada situación.",
+    },
+];
+---
+
+<section id="preguntas-frecuentes" aria-labelledby="faq-title" class="scroll-mt-20 bg-black px-6 py-20 text-white md:px-8 md:py-28">
+    <div class="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-16">
+        <div data-reveal class="mb-10 md:mb-0">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">Estamos para ayudarte</p>
+            <h2 id="faq-title" class="text-4xl font-bold md:text-5xl">Preguntas frecuentes</h2>
+            <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-gray-300 md:mx-0">
+                Sabemos que pueden surgir dudas. Aquí encontrarás respuestas para acompañarte.
+            </p>
+        </div>
+
+        <div class="border-t border-lime-800/60">
+            {questions.map(({ question, answer }) => (
+                <details data-reveal class="group border-b border-lime-800/60">
+                    <summary class="relative flex cursor-pointer list-none items-center justify-between gap-5 px-8 py-7 text-xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300 md:px-0 [&::-webkit-details-marker]:hidden">
+                        <span class="w-full md:w-auto">{question}</span>
+                        <span aria-hidden="true" class="absolute right-0 shrink-0 text-2xl font-normal text-lime-300 transition-transform group-open:rotate-45 md:static">+</span>
+                    </summary>
+                    <p class="pb-7 leading-relaxed text-gray-300">{answer}</p>
+                </details>
+            ))}
+        </div>
+    </div>
+</section>

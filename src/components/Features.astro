@@ -1,0 +1,43 @@
+---
+const features = [
+    {
+        title: "Atención personalizada",
+        description:
+            "Escuchamos a cada familia y atendemos sus necesidades, respetando sus deseos y la historia de su ser querido.",
+    },
+    {
+        title: "Respeto y sensibilidad",
+        description:
+            "Cuidamos cada detalle con dignidad, delicadeza y consideración por las personas que depositan su confianza en nosotros.",
+    },
+    {
+        title: "Acompañamiento cercano",
+        description:
+            "Estamos presentes 24/7 para orientar y brindar apoyo en cada paso, con empatía y dedicación.",
+    },
+];
+---
+
+<section id="nuestra-esencia" aria-labelledby="features-title" class="scroll-mt-20 bg-linear-to-b from-black via-lime-950 to-black px-6 py-20 text-white md:px-8 md:py-28">
+    <div class="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-16">
+        <div data-reveal class="mb-10 md:mb-0">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">Nuestra forma de acompañar</p>
+            <h2 id="features-title" class="text-4xl font-bold md:text-5xl">Lo que nos caracteriza</h2>
+            <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-gray-300 md:mx-0">
+                Un compromiso humano y respetuoso en cada momento.
+            </p>
+        </div>
+
+        <ul class="border-t border-lime-800/60">
+            {features.map((feature) => (
+                <li data-reveal class="relative flex gap-5 border-b border-lime-800/60 px-5 py-7 md:px-0">
+                    <span aria-hidden="true" class="absolute top-9 left-0 h-2 w-2 shrink-0 rounded-full bg-lime-300 md:static md:mt-2"></span>
+                    <div class="w-full">
+                        <h3 class="text-xl font-semibold">{feature.title}</h3>
+                        <p class="mt-2 leading-relaxed text-gray-300">{feature.description}</p>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>

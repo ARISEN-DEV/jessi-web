@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@tailwind utilities;
+
+@media (max-width: 767px) {
+    body {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    [data-reveal] {
+        transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    [data-reveal].reveal-pending {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+}

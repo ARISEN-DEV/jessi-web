@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/fotosJessi/logoDecoradoNF.png";
+
+const links = [
+  { label: "Misión", href: "#mision" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Nuestra esencia", href: "#nuestra-esencia" },
+  { label: "Galería", href: "#galeria" },
+  { label: "Preguntas frecuentes", href: "#preguntas-frecuentes" },
+  { label: "Quiénes somos", href: "#quienes-somos" },
+  { label: "Contacto", href: "https://wa.me/59899319986", external: true },
+];
+---
+
+<header id="landing-header" class="fixed top-0 z-40 w-full bg-black/85 px-6 py-3 text-white backdrop-blur-sm md:px-8">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+    <a href={import.meta.env.BASE_URL} class="flex items-center gap-2 text-sm font-bold text-lime-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300 sm:text-base">
+      <Image src={logo} alt="" width={40} height={40} class="h-10 w-10 shrink-0 object-contain" />
+      <span>Requiem Tanatoestética</span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden xl:block">
+      <ul class="flex items-center gap-5 text-sm font-medium">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="transition-colors hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
+              {link.label}{link.external && <span class="sr-only"> (abre una nueva pestaña)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details id="mobile-menu" class="relative xl:hidden">
+      <summary class="cursor-pointer rounded border border-lime-800 px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
+        Menú
+      </summary>
+      <nav aria-label="Navegación móvil" class="absolute right-0 mt-3 max-h-[calc(100dvh-5rem)] w-60 overflow-y-auto rounded-lg border border-lime-900 bg-black p-2 shadow-lg">
+        <ul class="text-sm font-medium">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="block rounded px-4 py-3 hover:bg-lime-950 focus-visible:outline-2 focus-visible:outline-lime-300">
+                {link.label}{link.external && <span class="sr-only"> (abre una nueva pestaña)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("#mobile-menu");
+  menu?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      menu.open = false;
+    }
+  });
+  menu?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>

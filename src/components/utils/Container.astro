@@ -1,0 +1,10 @@
+---
+export interface Props {
+    class?: string;
+}
+const { class: cls = "" } = Astro.props;
+---
+
+<section class={`${cls} relative w-full text-white`}>
+    <slot />
+</section>

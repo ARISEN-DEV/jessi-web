@@ -1,0 +1,17 @@
+---
+export interface Props {
+    href: string;
+    class?: string;
+    id?: string;
+}
+
+const { href, class: cls = "", id } = Astro.props;
+---
+
+<a
+    class={`${cls} p-2 py-3  rounded-xl transition-all border-2 focus:ring-2`}
+    href={href}
+    id={id}
+>
+    <slot />
+</a>

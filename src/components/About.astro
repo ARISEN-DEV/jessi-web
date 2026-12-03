@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import frogs from "../assets/fotosJessi/frogs.jpg";
+import Container from "./utils/Container.astro";
+---
+
+<Container class="bg-black px-6 py-20 md:px-8 md:py-28">
+    <div data-reveal class="mx-auto mb-10 max-w-6xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">Nuestra misión</p>
+        <h2 id="mision" class="scroll-mt-20 text-4xl font-bold md:text-5xl">Honrar cada historia</h2>
+    </div>
+
+    <div data-reveal class="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center text-xl italic text-white md:flex-row md:gap-12 md:text-left">
+        <div class="md:max-w-2xl">
+            <p>
+                En Requiem acompañamos a familias y empresas fúnebres con servicios de tanatoestética y asesoría funeraria en Maldonado, Uruguay. Escuchamos cada necesidad y cuidamos cada detalle con cercanía y respeto.
+                </p>
+                <p class="mt-4">
+                <span class="text-lime-700">Nuestra misión es honrar la memoria de quienes han partido</span>, recuperando los detalles que los representaban para ofrecer una despedida única que acompañe a sus familias en los momentos más difíciles.
+            </p>
+
+        </div>
+
+        <Image
+            src={frogs}
+            alt="Dos ranas nadando en el agua"
+            width={800}
+            class="h-auto w-full max-w-[400px] rounded-lg object-cover shadow-lg"
+            loading={"lazy"}
+        />
+    </div>
+
+</Container>
