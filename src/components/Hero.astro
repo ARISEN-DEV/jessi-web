@@ -2,13 +2,18 @@
 import Container from '../components/utils/Container.astro'
 import Button from '../components/utils/Button.astro'
 import Heading from './utils/Heading.astro'
-import { Image } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import logo from '../assets/fotosJessi/logoDecoradoNF.png'
+import flower from '../../public/flower.jpg'
+
+const poster = await getImage({ src: flower, width: 900, format: 'webp' })
 ---
 
-<Container class="flex min-h-screen min-h-dvh items-center justify-center px-6 py-24">
+<Container class="flex min-h-screen min-h-dvh items-center justify-center overflow-hidden bg-black px-6 py-24">
+    <img src={poster.src} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover brightness-50" />
     <video
-        class="absolute top-0 left-0 w-full h-full object-cover brightness-50 z-0"
+        id="hero-video"
+        class="absolute inset-0 h-full w-full object-cover brightness-50 opacity-0 transition-opacity duration-500 motion-reduce:transition-none"
         autoplay
         loop
         muted
@@ -17,9 +22,10 @@ import logo from '../assets/fotosJessi/logoDecoradoNF.png'
     >
         <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero-videoo.mp4`} type="video/mp4" />
     </video>
-    
-
-    <div class="" aria-hidden="true"></div>
+    <div id="hero-loading" role="status" hidden class="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/70 px-4 py-2 text-sm text-white">
+        <span aria-hidden="true" class="mr-2 inline-block h-3 w-3 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin"></span>
+        Cargando video...
+    </div>
 
     <article class="text-center text-white z-10 max-w-2xl">
         <Image src={logo} alt="Logo de Requiem Tanatoestética" width={256} height={256} loading="eager" class="mx-auto my-4 h-auto w-44 md:w-56" />
@@ -32,4 +38,37 @@ import logo from '../assets/fotosJessi/logoDecoradoNF.png'
         </section>
     </article>
 </Container>
+
+<script>
+    const video = document.querySelector<HTMLVideoElement>('#hero-video')
+    const loading = document.querySelector<HTMLElement>('#hero-loading')
+
+    if (video && loading) {
+        const showLoading = window.setTimeout(() => { loading.hidden = false }, 400)
+        const hideLoading = window.setTimeout(() => { loading.hidden = true }, 12000)
+        const finishLoading = () => {
+            window.clearTimeout(showLoading)
+            window.clearTimeout(hideLoading)
+            loading.hidden = true
+        }
+
+        const showVideo = () => {
+            finishLoading()
+            video.classList.remove('opacity-0')
+        }
+
+        video.addEventListener('playing', showVideo, { once: true })
+        video.addEventListener('error', () => {
+            finishLoading()
+            console.error('No se pudo cargar el video de portada.', video.error)
+        }, { once: true })
+
+        if (video.error) {
+            finishLoading()
+            console.error('No se pudo cargar el video de portada.', video.error)
+        } else if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+            showVideo()
+        }
+    }
+</script>
 
